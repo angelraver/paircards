@@ -4,8 +4,6 @@ extends Node
 @onready var start: AudioStreamPlayer = $Start
 @onready var welldone: AudioStreamPlayer = $Welldone
 @onready var prize: AudioStreamPlayer = $Prize
-@onready var ok1: AudioStreamPlayer = $Ok1
-@onready var pop: AudioStreamPlayer = $Pop
 @onready var fail1: AudioStreamPlayer = $Fail1
 @onready var ok: AudioStreamPlayer = $Ok
 
@@ -55,7 +53,7 @@ func _ready() -> void:
 	_cargar_temas_juego()
 
 	# Aplicamos volumen a los efectos de sonido (+20%).
-	for jugador in [start, welldone, prize, ok1, ok, pop, fail1]:
+	for jugador in [start, welldone, prize, ok, fail1]:
 		jugador.volume_db = SFX_VOLUME_DB
 
 
@@ -192,17 +190,11 @@ func play_prize() -> void:
 	if sfx_enabled and prize:
 		prize.play()
 
-func play_ok1() -> void:
-	if sfx_enabled and ok1:
-		ok1.play()
 
 func play_ok() -> void:
 	if sfx_enabled and ok:
 		ok.play()
 
-func play_pop() -> void:
-	if sfx_enabled and pop:
-		pop.play()
 
 func play_fail() -> void:
 	if sfx_enabled and fail1:

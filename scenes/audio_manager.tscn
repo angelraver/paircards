@@ -4,8 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://dy5ihw400xkjw" path="res://assets/sounds/ok.wav" id="1_4tesi"]
 [ext_resource type="AudioStream" uid="uid://pbeqed4ckspl" path="res://assets/sounds/welldone1.wav" id="3_151wy"]
 [ext_resource type="AudioStream" uid="uid://bam855mu04l1a" path="res://assets/sounds/prize1.wav" id="4_prize"]
-[ext_resource type="AudioStream" uid="uid://d2jouvcnr1y02" path="res://assets/sounds/ok1.wav" id="5_ok1"]
-[ext_resource type="AudioStream" uid="uid://bep8yo3qp0huu" path="res://assets/sounds/pop.wav" id="6_pop"]
+
 [ext_resource type="AudioStream" uid="uid://bw52mlpf7r82g" path="res://assets/sounds/fail1.wav" id="7_fail1"]
 
 [node name="AudioManager" type="Node" unique_id=1655563066]
@@ -20,11 +19,6 @@ stream = ExtResource("3_151wy")
 [node name="Prize" type="AudioStreamPlayer" parent="." unique_id=847291503]
 stream = ExtResource("4_prize")
 
-[node name="Ok1" type="AudioStreamPlayer" parent="." unique_id=923477162]
-stream = ExtResource("5_ok1")
-
-[node name="Pop" type="AudioStreamPlayer" parent="." unique_id=923477163]
-stream = ExtResource("6_pop")
 
 [node name="Fail1" type="AudioStreamPlayer" parent="." unique_id=923477164]
 stream = ExtResource("7_fail1")
