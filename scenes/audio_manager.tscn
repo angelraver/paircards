@@ -28,3 +28,6 @@ stream = ExtResource("6_pop")
 
 [node name="Fail1" type="AudioStreamPlayer" parent="." unique_id=923477164]
 stream = ExtResource("7_fail1")
+
+[node name="Ok" type="AudioStreamPlayer" parent="." unique_id=923477165]
+stream = ExtResource("1_4tesi")

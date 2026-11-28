@@ -377,7 +377,7 @@ func _on_nivel_seleccionado(numero_nivel: int) -> void:
 		return
 
 	save_manager.nivel_actual_seleccionado = numero_nivel
-	audio_manager.play_ok1()
+	audio_manager.play_ok()
 	level_selected.emit(numero_nivel)
 
 	var config: Dictionary = game_manager.obtener_config_juego_actual() as Dictionary
@@ -387,5 +387,5 @@ func _on_nivel_seleccionado(numero_nivel: int) -> void:
 
 
 func _on_boton_home_pressed() -> void:
-	audio_manager.play_ok1()
+	audio_manager.play_ok()
 	get_tree().change_scene_to_file("res://scenes/title.tscn")

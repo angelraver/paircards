@@ -7,6 +7,7 @@ extends Node
 @onready var ok1: AudioStreamPlayer = $Ok1
 @onready var pop: AudioStreamPlayer = $Pop
 @onready var fail1: AudioStreamPlayer = $Fail1
+@onready var ok: AudioStreamPlayer = $Ok
 
 # --- CONTROL DE ESTADO GLOBAL ---
 var music_enabled: bool = true
@@ -15,12 +16,21 @@ var sfx_enabled: bool = true
 # Música de fondo de las escenas title/options.
 const TITLE_BGM: AudioStream = preload("res://assets/sounds/themes/observatorio2.ogg")
 
+# Volumen de efectos de sonido (wav): +20% respecto al nominal (1.0).
+const SFX_VOLUME_DB: float = linear_to_db(1.2)
+# Volumen de música de fondo (ogg): -20% respecto al anterior (0.4 → 0.32).
+const MUSIC_VOLUME_DB: float = linear_to_db(0.32)
+
 # Un theme por minijuego. Se cargan bajo demanda y se cachean.
 const THEME_PATHS := {
 	"juego": "res://assets/sounds/themes/observatorio1.ogg",
 }
 
 var _theme_cache := {}
+
+# Themes de juego cargados desde assets/sounds/themes/ (selección aleatoria en partida)
+var temas_juego: Array[AudioStream] = []
+var tema_actual: AudioStream = null
 
 # Player para la música de fondo (vive en este autoload, por eso
 # la música continúa sin cortes entre title <-> options).
@@ -30,7 +40,7 @@ func _ready() -> void:
 	# 1. Inicializamos el reproductor de música de fondo
 	bgm_player = AudioStreamPlayer.new()
 	# Música al 65% (0 dB = 100%).
-	bgm_player.volume_db = linear_to_db(0.5)
+	bgm_player.volume_db = MUSIC_VOLUME_DB
 	# La pausa del juego (árbol pausado) no debe interrumpir la música.
 	bgm_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(bgm_player)
@@ -40,6 +50,13 @@ func _ready() -> void:
 	# 2. Leemos el estado persistente guardado en save_manager
 	music_enabled = save_manager.obtener_opcion_audio("music_enabled", true)
 	sfx_enabled = save_manager.obtener_opcion_audio("sfx_enabled", true)
+
+	# 3. Cargamos los themes de juego desde la carpeta
+	_cargar_temas_juego()
+
+	# Aplicamos volumen a los efectos de sonido (+20%).
+	for jugador in [start, welldone, prize, ok1, ok, pop, fail1]:
+		jugador.volume_db = SFX_VOLUME_DB
 
 
 # ==========================================
@@ -76,6 +93,37 @@ func ensure_game_bgm(id_juego: String = "") -> void:
 	if theme == null:
 		return
 	_activar_bgm(theme)
+
+func _cargar_temas_juego() -> void:
+	var dir := DirAccess.open("res://assets/sounds/themes/")
+	if dir == null:
+		push_warning("AudioManager: no se pudo abrir la carpeta de themes")
+		return
+	dir.list_dir_begin()
+	var archivo := dir.get_next()
+	while archivo != "":
+		if archivo.get_extension().to_lower() == "ogg":
+			var ruta := "res://assets/sounds/themes/" + archivo
+			var stream := load(ruta) as AudioStream
+			if stream != null:
+				temas_juego.append(stream)
+		archivo = dir.get_next()
+	dir.list_dir_end()
+
+## Reproduce un theme aleatorio de la carpeta en el reproductor de BGM.
+func play_theme_aleatorio() -> void:
+	if temas_juego.is_empty():
+		return
+	var stream := temas_juego.pick_random() as AudioStream
+	_activar_bgm(stream)
+	tema_actual = stream
+
+## Detiene la música de fondo del juego.
+func detener_bgm() -> void:
+	if bgm_player:
+		bgm_player.stop()
+		bgm_player.stream = null
+	tema_actual = null
 
 func _obtener_theme(id_juego: String) -> AudioStream:
 	if not THEME_PATHS.has(id_juego):
@@ -147,6 +195,10 @@ func play_prize() -> void:
 func play_ok1() -> void:
 	if sfx_enabled and ok1:
 		ok1.play()
+
+func play_ok() -> void:
+	if sfx_enabled and ok:
+		ok.play()
 
 func play_pop() -> void:
 	if sfx_enabled and pop:

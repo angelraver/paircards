@@ -143,12 +143,12 @@ func _on_boton_options_pressed() -> void:
 	_press_feedback(
 		boton_options,
 		func():
-			audio_manager.play_ok1()
 			get_tree().change_scene_to_file("res://scenes/options.tscn")
 	)
 
 
 func _press_feedback(button: Control, callback: Callable) -> void:
+	audio_manager.play_ok()
 	Input.vibrate_handheld(25)
 
 	var tween := create_tween()

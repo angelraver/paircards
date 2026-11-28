@@ -10,6 +10,9 @@ const DROP_PATHS := {
 const SELECT_PATH := "res://assets/sounds/select.wav"
 const SELECTED_PATH := "res://assets/sounds/selected.wav"
 
+# Volumen de efectos de sonido (wav): +20% respecto al nominal (1.0).
+const SFX_VOLUME_DB: float = linear_to_db(1.2)
+
 var grupos_sonido: Dictionary = {}
 
 
@@ -33,6 +36,7 @@ func _crear_player(nombre: String, ruta: String) -> void:
 	var player := AudioStreamPlayer.new()
 	player.name = nombre
 	player.stream = stream
+	player.volume_db = SFX_VOLUME_DB
 	add_child(player)
 
 

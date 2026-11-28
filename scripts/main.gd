@@ -177,6 +177,10 @@ func _ready() -> void:
 
 	_cargar_nivel(nivel_actual)
 
+func _exit_tree() -> void:
+	if audio_manager:
+		audio_manager.detener_bgm()
+
 # ============================================================================
 #  CARGA DE RECURSOS Y CONFIGURACIÓN
 # ============================================================================
@@ -389,6 +393,9 @@ func _cargar_nivel(n: int) -> void:
 
 	_generar_fichas()
 	_animar_entrada_fichas()
+
+	if audio_manager:
+		audio_manager.play_theme_aleatorio()
 
 func _preparar_reparto() -> void:
 	_fichas_por_capa.clear()
@@ -1084,5 +1091,5 @@ func _on_boton_pausa_pressed() -> void:
 		return
 	if panel_pausa.visible:
 		return
-	audio_manager.play_ok1()
+	audio_manager.play_ok()
 	panel_pausa.mostrar()

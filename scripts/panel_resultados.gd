@@ -74,12 +74,12 @@ func _actualizar_monedas(puntaje: int, score_objetivo: int) -> void:
 		moneda3.visible = puntos >= score_objetivo
 
 func _on_boton_reiniciar_pressed() -> void:
-	audio_manager.play_ok1()
+	audio_manager.play_ok()
 	visible = false
 	reiniciar_solicitado.emit()
 
 func _on_boton_ok_pressed() -> void:
-	audio_manager.play_ok1()
+	audio_manager.play_ok()
 	if save_manager.premio_recien_desbloqueado != "":
 		get_tree().change_scene_to_file("res://scenes/premio_desbloqueado.tscn")
 	else:

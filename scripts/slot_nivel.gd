@@ -86,5 +86,6 @@ func _actualizar_monedas(numero_nivel: int) -> void:
 func _on_boton_nivel_pressed() -> void:
 	if boton_nivel == null or boton_nivel.disabled:
 		return
+	audio_manager.play_ok()
 	nivel_seleccionado.emit(nivel_id)
 	level_selected.emit(nivel_id)
