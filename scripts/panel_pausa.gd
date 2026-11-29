@@ -93,6 +93,7 @@ func _actualizar_boton_sfx() -> void:
 func _on_boton_home_pressed() -> void:
 	audio_manager.play_ok()
 	get_tree().paused = false
+	save_manager.entrar_desde_main = true
 	get_tree().change_scene_to_file("res://scenes/seleccion_niveles.tscn")
 
 # --- PAUSA: cerrar el panel y seguir jugando ---

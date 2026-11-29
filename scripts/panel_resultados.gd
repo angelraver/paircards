@@ -83,4 +83,5 @@ func _on_boton_ok_pressed() -> void:
 	if save_manager.premio_recien_desbloqueado != "":
 		get_tree().change_scene_to_file("res://scenes/premio_desbloqueado.tscn")
 	else:
+		save_manager.entrar_desde_main = true
 		get_tree().change_scene_to_file("res://scenes/seleccion_niveles.tscn")

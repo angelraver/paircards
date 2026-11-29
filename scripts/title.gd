@@ -131,12 +131,13 @@ func _skip_intro_on_input(event: InputEvent) -> void:
 
 
 func _on_start_pressed() -> void:
-	_press_feedback(
-		start,
-		func():
-			save_manager.juego_actual_seleccionado = "juego"
-			get_tree().change_scene_to_file("res://scenes/seleccion_niveles.tscn")
-	)
+		_press_feedback(
+			start,
+			func():
+				save_manager.juego_actual_seleccionado = "juego"
+				save_manager.entrar_desde_main = false
+				get_tree().change_scene_to_file("res://scenes/seleccion_niveles.tscn")
+		)
 
 
 func _on_boton_options_pressed() -> void:

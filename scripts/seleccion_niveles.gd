@@ -270,11 +270,17 @@ func _recalcular_layout() -> void:
 	_posicionar_chunks(cantidad, tam_viewport.x)
 	_calcular_limites(cantidad, tam_viewport.y)
 
+	var desde_main: bool = save_manager.entrar_desde_main
 	if not _layout_inicializado:
-		var destino: float = clampf(_posicion_inicial(initial_sequence_index, cantidad), _limite_inferior, _limite_superior)
+		var destino: float
+		if desde_main:
+			var indice_objetivo: int = _indice_chunk_para_nivel(save_manager.nivel_actual_seleccionado)
+			destino = _posicion_centrada_chunk(indice_objetivo, cantidad)
+		else:
+			destino = clampf(_posicion_inicial(initial_sequence_index, cantidad), _limite_inferior, _limite_superior)
 		content_container.position.y = destino
 		_layout_inicializado = true
-		if animar_entrada:
+		if not desde_main and animar_entrada:
 			var altura_arbol: float = _altura_total_arbol(cantidad)
 			_iniciar_animacion_entrada(destino, maxf(tam_viewport.y, altura_arbol))
 	else:
@@ -370,6 +376,20 @@ func _posicion_inicial(indice: int, cantidad: int) -> float:
 	if direccion_scroll == DireccionScroll.ABAJO_ARRIBA:
 		return _limite_inferior - y_local
 	return _limite_superior - y_local
+
+
+func _indice_chunk_para_nivel(nivel: int) -> int:
+	if nivel < 1:
+		return 0
+	return (nivel - 1) / LevelSequenceChunk.NIVELES_NETOS
+
+
+func _posicion_centrada_chunk(indice: int, cantidad: int) -> float:
+	var indice_valido: int = clampi(indice, 0, maxi(1, cantidad) - 1)
+	var alto_viewport: float = get_viewport_rect().size.y
+	var y_local: float = _posicion_local(indice_valido)
+	var y: float = alto_viewport * 0.5 - _chunk_height * 0.5 - y_local
+	return clampf(y, _limite_inferior, _limite_superior)
 
 
 func _on_nivel_seleccionado(numero_nivel: int) -> void:

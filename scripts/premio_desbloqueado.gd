@@ -120,4 +120,5 @@ func _on_pantalla_pressed() -> void:
 	# Consumir la alerta para que no se vuelva a mostrar
 	save_manager.premio_recien_desbloqueado = ""
 	# Ir a la selección de niveles del juego actual
+	save_manager.entrar_desde_main = true
 	get_tree().change_scene_to_file(ESCENA_SELECCION_NIVELES)
