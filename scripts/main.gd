@@ -439,7 +439,21 @@ func _generar_fichas() -> void:
 
 	var tipos: Array[int] = []
 
-	for _i in range(_total_pares):
+	# Garantizar al menos un par (2 fichas) de cada tipo disponible,
+	# para que nunca queden fichas sin coincidencia posible.
+	var tipos_garantizar: int = mini(_tipos_nivel.size(), _total_pares)
+	for i in range(tipos_garantizar):
+		var tipo: int = _tipos_nivel[i]
+		tipos.append(tipo)
+		tipos.append(tipo)
+
+	var pares_garantizados: int = tipos_garantizar
+	var pares_restantes: int = _total_pares - pares_garantizados
+	if pares_restantes < 0:
+		pares_restantes = 0
+		push_warning("Nivel %d: total_pares (%d) menor que tipos (%d). No se pueden garantizar pares de todos los tipos." % [nivel_actual, _total_pares, _tipos_nivel.size()])
+
+	for _i in range(pares_restantes):
 		var tipo: int = _tipos_nivel[randi() % _tipos_nivel.size()]
 		tipos.append(tipo)
 		tipos.append(tipo)
