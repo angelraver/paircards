@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://co6vuafvrnhyr" path="res://assets/images/ui/icon_check_off.webp" id="7_pausa"]
 [ext_resource type="Texture2D" uid="uid://c0hwcw2eq8gcw" path="res://assets/images/ui/button_home.webp" id="8_pausa"]
 [ext_resource type="Texture2D" uid="uid://dtfxh5v7h3tyb" path="res://assets/images/ui/button_pause.webp" id="9_pausa"]
+[ext_resource type="Texture2D" uid="uid://dch1821c0hon" path="res://assets/images/ui/button_restart.webp" id="10_jh5pg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pausa"]
 shader = ExtResource("3_pausa")
@@ -71,8 +72,10 @@ offset_bottom = 311.0
 
 [node name="Icon" type="TextureRect" parent="FondoPanel/Music" unique_id=918273006]
 layout_mode = 0
-offset_right = 112.0
-offset_bottom = 139.0
+offset_left = 35.0
+offset_top = 12.0
+offset_right = 135.0
+offset_bottom = 110.0
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("5_pausa")
 
@@ -101,8 +104,10 @@ offset_bottom = 412.0
 
 [node name="Icon" type="TextureRect" parent="FondoPanel/SoundEffects" unique_id=918273009]
 layout_mode = 0
-offset_right = 138.0
-offset_bottom = 137.0
+offset_left = 35.0
+offset_top = 8.0
+offset_right = 135.0
+offset_bottom = 105.0
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("6_pausa")
 
@@ -139,3 +144,11 @@ offset_right = 410.0
 offset_bottom = 706.0
 texture_normal = ExtResource("9_pausa")
 stretch_mode = 5
+
+[node name="BotonReiniciar" type="TextureButton" parent="FondoPanel" unique_id=1479024487]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 518.0
+offset_right = 302.0
+offset_bottom = 618.0
+texture_normal = ExtResource("10_jh5pg")

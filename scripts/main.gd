@@ -172,6 +172,9 @@ func _ready() -> void:
 	if boton_pausa and not boton_pausa.is_connected("pressed", _on_boton_pausa_pressed):
 		boton_pausa.pressed.connect(_on_boton_pausa_pressed)
 
+	if panel_pausa and not panel_pausa.is_connected("reiniciar_solicitado", reiniciar_nivel):
+		panel_pausa.reiniciar_solicitado.connect(reiniciar_nivel)
+
 	if not game_manager.is_connected("idioma_cambiado", _on_idioma_cambiado):
 		game_manager.idioma_cambiado.connect(_on_idioma_cambiado)
 

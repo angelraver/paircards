@@ -1,6 +1,8 @@
 extends Control
 class_name PanelPausa
 
+signal reiniciar_solicitado
+
 # Texturas on/off para los toggles (igual que en options)
 const BTN_ON = preload("res://assets/images/ui/icon_check_on.webp")
 const BTN_OFF = preload("res://assets/images/ui/icon_check_off.webp")
@@ -10,6 +12,7 @@ const BTN_OFF = preload("res://assets/images/ui/icon_check_off.webp")
 @onready var sfx_button: TextureButton = $FondoPanel/SoundEffects/Button
 @onready var boton_home: TextureButton = $FondoPanel/BotonHome
 @onready var boton_pausa: TextureButton = $FondoPanel/BotonPausa
+@onready var boton_reiniciar: TextureButton = $FondoPanel/BotonReiniciar
 
 func _ready() -> void:
 	# El panel debe seguir funcionando con el árbol pausado
@@ -24,6 +27,8 @@ func _ready() -> void:
 		boton_home.connect("pressed", _on_boton_home_pressed)
 	if not boton_pausa.is_connected("pressed", _on_boton_pausa_pressed):
 		boton_pausa.connect("pressed", _on_boton_pausa_pressed)
+	if not boton_reiniciar.is_connected("pressed", _on_boton_reiniciar_pressed):
+		boton_reiniciar.connect("pressed", _on_boton_reiniciar_pressed)
 
 	if game_manager.is_connected("idioma_cambiado", _on_idioma_cambiado) == false:
 		game_manager.idioma_cambiado.connect(_on_idioma_cambiado)
@@ -94,3 +99,9 @@ func _on_boton_home_pressed() -> void:
 func _on_boton_pausa_pressed() -> void:
 	audio_manager.play_ok()
 	ocultar()
+
+# --- REINICIAR: reiniciar el nivel actual ---
+func _on_boton_reiniciar_pressed() -> void:
+	audio_manager.play_ok()
+	ocultar()
+	reiniciar_solicitado.emit()
