@@ -14,10 +14,16 @@ const TABLA_COMBOS: Array[Dictionary] = [
 	{ "combo": 8, "multiplicador": 4.4, "etiqueta": "OCTETO" },
 	{ "combo": 9, "multiplicador": 5.6, "etiqueta": "NOVENO" },
 	{ "combo": 10, "multiplicador": 7.2, "etiqueta": "ASTRAL +10" },
+	{ "combo": 11, "multiplicador": 9.2, "etiqueta": "ASTRAL +11" },
+	{ "combo": 12, "multiplicador": 11.6, "etiqueta": "ASTRAL +12" },
+	{ "combo": 13, "multiplicador": 14.4, "etiqueta": "ASTRAL +13" },
+	{ "combo": 14, "multiplicador": 17.6, "etiqueta": "ASTRAL +14" },
+	{ "combo": 15, "multiplicador": 21.2, "etiqueta": "ASTRAL +15" },
+	{ "combo": 16, "multiplicador": 25.2, "etiqueta": "ASTRAL +16" },
 ]
 
 static func obtener_config_combo(cantidad_fichas: int) -> Dictionary:
-	var nivel := clampi(cantidad_fichas, 2, 10)
+	var nivel := clampi(cantidad_fichas, 2, 16)
 	return TABLA_COMBOS[nivel - 2]
 
 static func calcular_puntos_combo(cantidad_fichas: int) -> Dictionary:
@@ -36,5 +42,6 @@ static func contador_tras_inactividad(segundos: float, contador_actual: int) -> 
 static func verificar_reglas() -> void:
 	assert(int(calcular_puntos_combo(2)["puntos"]) == 200)
 	assert(int(calcular_puntos_combo(10)["puntos"]) == 7200)
+	assert(int(calcular_puntos_combo(16)["puntos"]) == 40320)
 	assert(contador_tras_inactividad(2.01, 5) == 0)
 	assert(contador_tras_inactividad(2.0, 5) == 5)
