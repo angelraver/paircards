@@ -24,7 +24,7 @@
   "3": {
       "score": 3911,
       "capas": 2,
-      "slots": 3,
+      "slots": 2,
       "fichas_n": 24,
       "fichas_t": ["a", "b", "c"],
       "patron": {
@@ -36,7 +36,7 @@
   "4": {
       "score": 4890,
       "capas": 3,
-      "slots": 3,
+      "slots": 2,
       "fichas_n": 30,
       "fichas_t": ["a", "b", "c"],
       "patron": {
@@ -47,7 +47,7 @@
   "5": {
       "score": 5760,
       "capas": 3,
-      "slots": 3,
+      "slots": 2,
       "fichas_n": 36,
       "fichas_t": ["a", "b", "c", "d"],
       "patron": {
@@ -59,7 +59,7 @@
   "6": {
       "score": 7040,
       "capas": 4,
-      "slots": 4,
+      "slots": 2,
       "fichas_n": 44,
       "fichas_t": ["a", "b", "c", "d"],
       "patron": {
@@ -70,7 +70,7 @@
   "7": {
       "score": 8000,
       "capas": 4,
-      "slots": 4,
+      "slots": 2,
       "fichas_n": 50,
       "fichas_t": ["a", "b", "c", "d"],
       "patron": {
@@ -82,7 +82,7 @@
   "8": {
       "score": 8960,
       "capas": 5,
-      "slots": 4,
+      "slots": 2,
       "fichas_n": 56,
       "fichas_t": ["a", "b", "c", "d"],
       "patron": {
@@ -93,7 +93,7 @@
   "9": {
       "score": 9419,
       "capas": 5,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 60,
       "fichas_t": ["a", "b", "c", "d", "e"],
       "patron": {
@@ -105,7 +105,7 @@
   "10": {
       "score": 10047,
       "capas": 5,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 64,
       "fichas_t": ["a", "b", "c", "d", "e"],
       "patron": {
@@ -116,7 +116,7 @@
   "11": {
       "score": 10675,
       "capas": 5,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 68,
       "fichas_t": ["a", "b", "c", "d", "e"],
       "patron": {
@@ -128,7 +128,7 @@
   "12": {
       "score": 11303,
       "capas": 6,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 72,
       "fichas_t": ["a", "b", "c", "d", "e"],
       "patron": {
@@ -139,7 +139,7 @@
   "13": {
       "score": 11704,
       "capas": 6,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 76,
       "fichas_t": ["a", "b", "c", "d", "e", "f"],
       "patron": {
@@ -151,7 +151,7 @@
   "14": {
       "score": 12320,
       "capas": 6,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 80,
       "fichas_t": ["a", "b", "c", "d", "e", "f"],
       "patron": {
@@ -162,7 +162,7 @@
   "15": {
       "score": 12628,
       "capas": 6,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 82,
       "fichas_t": ["a", "b", "c", "d", "e", "f"],
       "patron": {
@@ -174,7 +174,7 @@
   "16": {
       "score": 12936,
       "capas": 6,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 84,
       "fichas_t": ["a", "b", "c", "d", "e", "f"],
       "patron": {
@@ -185,7 +185,7 @@
   "17": {
       "score": 13288,
       "capas": 7,
-      "slots": 5,
+      "slots": 2,
       "fichas_n": 88,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g"],
       "patron": {
@@ -197,7 +197,7 @@
   "18": {
       "score": 12986,
       "capas": 6,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 86,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g"],
       "patron": {
@@ -208,7 +208,7 @@
   "19": {
       "score": 13288,
       "capas": 6,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 88,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g"],
       "patron": {
@@ -220,7 +220,7 @@
   "20": {
       "score": 13590,
       "capas": 6,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 90,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g"],
       "patron": {
@@ -231,7 +231,7 @@
   "21": {
       "score": 13616,
       "capas": 7,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 92,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h"],
       "patron": {
@@ -243,7 +243,7 @@
   "22": {
       "score": 14208,
       "capas": 7,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 96,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h"],
       "patron": {
@@ -254,7 +254,7 @@
   "23": {
       "score": 14504,
       "capas": 7,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 98,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h"],
       "patron": {
@@ -266,7 +266,7 @@
   "24": {
       "score": 14800,
       "capas": 7,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 100,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h"],
       "patron": {
@@ -277,7 +277,7 @@
   "25": {
       "score": 15080,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 104,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
       "patron": {
@@ -289,7 +289,7 @@
   "26": {
       "score": 14500,
       "capas": 7,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 100,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
       "patron": {
@@ -300,7 +300,7 @@
   "27": {
       "score": 15080,
       "capas": 7,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 104,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
       "patron": {
@@ -312,7 +312,7 @@
   "28": {
       "score": 15370,
       "capas": 7,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 106,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i"],
       "patron": {
@@ -323,7 +323,7 @@
   "29": {
       "score": 15336,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 108,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"],
       "patron": {
@@ -335,7 +335,7 @@
   "30": {
       "score": 15620,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 110,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"],
       "patron": {
@@ -346,7 +346,7 @@
   "31": {
       "score": 15904,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 112,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"],
       "patron": {
@@ -358,7 +358,7 @@
   "32": {
       "score": 16188,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 114,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"],
       "patron": {
@@ -369,7 +369,7 @@
   "33": {
       "score": 16680,
       "capas": 9,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 120,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"],
       "patron": {
@@ -381,7 +381,7 @@
   "34": {
       "score": 15846,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 114,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"],
       "patron": {
@@ -392,7 +392,7 @@
   "35": {
       "score": 16402,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 118,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"],
       "patron": {
@@ -404,7 +404,7 @@
   "36": {
       "score": 16680,
       "capas": 8,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 120,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"],
       "patron": {
@@ -415,7 +415,7 @@
   "37": {
       "score": 16592,
       "capas": 9,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 122,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"],
       "patron": {
@@ -427,7 +427,7 @@
   "38": {
       "score": 17136,
       "capas": 9,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 126,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"],
       "patron": {
@@ -438,7 +438,7 @@
   "39": {
       "score": 17408,
       "capas": 9,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 128,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"],
       "patron": {
@@ -450,7 +450,7 @@
   "40": {
       "score": 17680,
       "capas": 9,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 130,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"],
       "patron": {
@@ -461,7 +461,7 @@
   "41": {
       "score": 18088,
       "capas": 10,
-      "slots": 5,
+      "slots": 3,
       "fichas_n": 136,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"],
       "patron": {
@@ -473,7 +473,7 @@
   "42": {
       "score": 17290,
       "capas": 9,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 130,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"],
       "patron": {
@@ -484,7 +484,7 @@
   "43": {
       "score": 17822,
       "capas": 9,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 134,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"],
       "patron": {
@@ -496,7 +496,7 @@
   "44": {
       "score": 18354,
       "capas": 9,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 138,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"],
       "patron": {
@@ -507,7 +507,7 @@
   "45": {
       "score": 18200,
       "capas": 10,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 140,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"],
       "patron": {
@@ -519,7 +519,7 @@
   "46": {
       "score": 18460,
       "capas": 10,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 142,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"],
       "patron": {
@@ -530,7 +530,7 @@
   "47": {
       "score": 18720,
       "capas": 10,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 144,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"],
       "patron": {
@@ -542,7 +542,7 @@
   "48": {
       "score": 18980,
       "capas": 10,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 146,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"],
       "patron": {
@@ -553,7 +553,7 @@
   "49": {
       "score": 19304,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 152,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o"],
       "patron": {
@@ -565,7 +565,7 @@
   "50": {
       "score": 18542,
       "capas": 10,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 146,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o"],
       "patron": {
@@ -576,7 +576,7 @@
   "51": {
       "score": 18796,
       "capas": 10,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 148,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o"],
       "patron": {
@@ -588,7 +588,7 @@
   "52": {
       "score": 19304,
       "capas": 10,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 152,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o"],
       "patron": {
@@ -599,7 +599,7 @@
   "53": {
       "score": 19096,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 154,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p"],
       "patron": {
@@ -611,7 +611,7 @@
   "54": {
       "score": 19344,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 156,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p"],
       "patron": {
@@ -622,7 +622,7 @@
   "55": {
       "score": 19592,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 158,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p"],
       "patron": {
@@ -634,7 +634,7 @@
   "56": {
       "score": 19840,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 160,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p"],
       "patron": {
@@ -645,7 +645,7 @@
   "57": {
       "score": 20328,
       "capas": 12,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 168,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q"],
       "patron": {
@@ -657,7 +657,7 @@
   "58": {
       "score": 19360,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 160,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q"],
       "patron": {
@@ -668,7 +668,7 @@
   "59": {
       "score": 19844,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 164,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q"],
       "patron": {
@@ -680,7 +680,7 @@
   "60": {
       "score": 20328,
       "capas": 11,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 168,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q"],
       "patron": {
@@ -691,7 +691,7 @@
   "61": {
       "score": 20060,
       "capas": 12,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 170,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r"],
       "patron": {
@@ -703,7 +703,7 @@
   "62": {
       "score": 20532,
       "capas": 12,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 174,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r"],
       "patron": {
@@ -714,7 +714,7 @@
   "63": {
       "score": 20768,
       "capas": 12,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 176,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r"],
       "patron": {
@@ -726,7 +726,7 @@
   "64": {
       "score": 21004,
       "capas": 12,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 178,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r"],
       "patron": {
@@ -737,7 +737,7 @@
   "65": {
       "score": 21160,
       "capas": 13,
-      "slots": 5,
+      "slots": 4,
       "fichas_n": 184,
       "fichas_t": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s"],
       "patron": {
