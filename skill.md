@@ -93,7 +93,7 @@ Ejemplo actual:
   "1": { "capas": 3, "slots": 2, "score": 0, "fichas_n": 64, "fichas_t": ["a","b","c","d","e","f"],
          "patron": { "tipo": "circulos", "radio": 2.1 } },
   "2": { "capas": 6, "slots": 3, "score": 0, "fichas_n": 60, "fichas_t": ["a","b","c","d","e","f","g"],
-         "patron": { "tipo": "celdas",
+         "patron": { "tipo": "triangulo",
                      "celdas_impar": [[0,0],[-1,1],[0,1],[-2,2],[-1,2],[0,2],[-3,3],[-2,3],[-1,3],[0,3]],
                      "celdas_par": [[1,0],[0,1],[1,1],[-1,2],[0,2],[1,2],[-2,3],[-1,3],[0,3],[1,3]] } }
 }
@@ -113,7 +113,7 @@ Textura final: `res://assets/images/astronomia/<nombre>.png`.
 ## 6. Sistema de niveles y armado del tablero (`scripts/main.gd` y auxiliares)
 
 ### Patrón de distribución (`patron`)
-Define qué celdas axiales `(q,r)` existen en cada capa y el desplazamiento por capa para que las capas se intercalen. Se configura en `niveles.json` bajo `patron` y `_configurar_nivel` lo delega a `scripts/tablero_geometria.gd`.
+Define qué celdas existen en cada capa y el desplazamiento por capa para que las capas se intercalen. Se configura en `niveles.json` bajo `patron` y `_configurar_nivel` lo delega a `scripts/tablero_geometria.gd`.
 
 Formatos soportados:
 
@@ -125,17 +125,23 @@ Formatos soportados:
 ```
 Genera una grilla hexagonal recortada a un círculo de radio `R` (en diámetros) y aplica el intercalado triangular entre capas (impares centradas, pares desplazadas al hueco triangular).
 
-**`"celdas"` (arrays explícitos, más simple y general para dibujar cualquier forma)**
+**`"triangulo"` (arrays explícitos, más simple y general para dibujar cualquier forma)**
 ```json
 "patron": {
-  "tipo": "celdas",
+  "tipo": "triangulo",
   "celdas_impar": [[q,r], ...],   // celdas de capas impares
   "celdas_par": [[q,r], ...]      // celdas de capas pares
 }
 ```
-Cada celda es `[q,r]` (o `{"q":..,"r":..}`). Se listan exactamente qué posiciones existen por paridad de capa. Es la forma más directa de “dibujar” disposiciones arbitrarias (triángulos, pirámides, cruces, formas raras) sin inventar fórmulas. El offset par al hueco triangular (`[0.5, sqrt(3)/6]`) es fijo y vive en `TableroGeometria.OFFSET_PAR`; las capas impares usan `TableroGeometria.OFFSET_IMPAR`.
+Cada celda es `[q,r]` (o `{"q":..,"r":..}`). Se listan exactamente qué posiciones existen por paridad de capa. Es la forma más directa de “dibujar” disposiciones arbitrarias (triángulos, pirámides, cruces, formas raras) sin inventar fórmulas. `"celdas"` y `"manual"` siguen aceptándose como alias. El offset par al hueco triangular (`[0.5, sqrt(3)/6]`) es fijo y vive en `TableroGeometria.OFFSET_PAR`; las capas impares usan `TableroGeometria.OFFSET_IMPAR`.
 
-**Centrado automático:** `TableroGeometria` calcula el centroide de las celdas crudas por capa y aplica un offset de centrado (`_patron_centro`) en `posicion_mundo`. Los círculos ya tienen centroide en (0,0) por su fórmula; los patrones explícitos quedan centrados en el origen sin desplazarse de pantalla.
+**`"cuadrado"` (perímetro de cuadrado por capa)**
+```json
+"patron": { "tipo": "cuadrado", "lado": 4 }
+```
+Genera el perímetro de un cuadrado de lado `lado` en cada capa. Usa una grilla cartesiana para que el cuadrado sea visualmente regular; con `lado = 4` son 12 fichas por capa (24 en dos capas). Actualmente 30 niveles usan este patrón, intercalados con `circulos` y `triangulo`.
+
+**Centrado automático:** `TableroGeometria` calcula el centroide de las celdas crudas por capa y aplica un offset de centrado (`_patron_centro`) en `posicion_mundo`. Los círculos ya tienen centroide en (0,0) por su fórmula; los patrones explícitos y el cuadrado quedan centrados en el origen sin desplazarse de pantalla.
 
 ### Funciones clave en `main.gd`
 - `_cargar_json(ruta)`: lee y parsea un JSON de configuración.
@@ -155,11 +161,11 @@ Cada celda es `[q,r]` (o `{"q":..,"r":..}`). Se listan exactamente qué posicion
 - `scripts/efectos_partida.gd` (`EfectosPartida`): al resolver un combo instancia `smoke_puff_2d` en 2D sobre el slot y un `puntos_flotantes.tscn` con la etiqueta y el total.
 
 ### Posición en el mundo
-`TableroGeometria.posicion_mundo(celda, capa)` convierte coordenadas axiales a plano XZ:
+`TableroGeometria.posicion_mundo(celda, capa)` convierte la celda a plano XZ:
 ```
-plano = (_axial_a_plano(celda) + _desplazamiento_capa(capa) + _patron_centro[capa-1]) * SEPARACION_FICHAS
+plano = (_celda_a_plano(celda) + _desplazamiento_capa(capa) + _patron_centro[capa-1]) * SEPARACION_FICHAS
 ```
-donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` y `SEPARACION_FICHAS == DIAMETRO_FICHA` (vecinas se tocan).
+donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` para los patrones hexagonales, mientras `"cuadrado"` usa `(columna, fila)` cartesiano. `SEPARACION_FICHAS == DIAMETRO_FICHA` (vecinas se tocan).
 
 ### Visibilidad y selección
 - **Libre:** `scripts/tablero_visibilidad.gd` (`TableroVisibilidad`) marca una ficha como seleccionable si ninguna ficha de capa superior (número de capa menor) se superpone en plano XZ (distancia entre centros < diámetro).
@@ -276,6 +282,6 @@ donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` y `SEPARACION_FICHAS == D
 - La coordinación de la partida vive en `scripts/main.gd`; geometría, visibilidad, efectos y título están en los auxiliares listados arriba. Los parámetros de nivel vienen de `data/niveles.json` y el mapeo de tipos/texturas de `data/valores.json`. `main.gd` conserva solo encabezados de sección: las reglas explicadas están en las secciones 6 y 9.
 - Para agregar/modificar niveles, mantener claves consistentes entre `fichas_t` (niveles) y `fichas` (valores) y asegurar textura en `assets/images/astronomia/`.
 - `slots` en nivel controla la dificultad/capacidad de la barra (1..5) y la UI se adapta dinámicamente.
-- `patron` en nivel controla la forma del tablero: `"circulos"` para variantes circulares rápidas, `"celdas"` (arrays axiales por paridad + offsets) como formato universal de mapa.
+- `patron` en nivel controla la forma del tablero: `"circulos"` para variantes circulares rápidas, `"triangulo"` (arrays axiales por paridad + offsets) como formato universal de mapa y `"cuadrado"` (perímetro cartesiano por capa, parámetro `lado`) para la variante experimental.
 - Puntos flotantes en partida se crean instanciando `scenes/puntos_flotantes.tscn` desde `scripts/efectos_partida.gd`; SFX de la partida pasan por `main_audio` (`MainAudio`).
 - Validar cambios en Godot 4.7 (no hay linter/typecheck de GDScript configurado en este entorno).

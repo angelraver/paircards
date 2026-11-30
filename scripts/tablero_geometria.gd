@@ -15,6 +15,7 @@ const CENTRO_TABLERO := Vector3(0.0, 0.0, 0.16)
 var _capas_nivel: int = 1
 var _patron_tipo: String = "circulos"
 var _patron_radio: float = RADIO_MAX_CAPA
+var _patron_lado_cuadrado: int = 4
 var _patron_celdas_impar: Array[Vector2i] = []
 var _patron_celdas_par: Array[Vector2i] = []
 var _patron_centro: Array[Vector2] = []
@@ -23,6 +24,7 @@ func configurar_nivel(p_capas_nivel: int, p_patron_cfg: Variant) -> void:
 	_capas_nivel = maxi(p_capas_nivel, 1)
 	_patron_tipo = "circulos"
 	_patron_radio = RADIO_MAX_CAPA
+	_patron_lado_cuadrado = 4
 	_patron_celdas_impar.clear()
 	_patron_celdas_par.clear()
 
@@ -31,6 +33,7 @@ func configurar_nivel(p_capas_nivel: int, p_patron_cfg: Variant) -> void:
 	elif p_patron_cfg is Dictionary:
 		_patron_tipo = str(p_patron_cfg.get("tipo", "circulos"))
 		_patron_radio = float(p_patron_cfg.get("radio", RADIO_MAX_CAPA))
+		_patron_lado_cuadrado = maxi(int(p_patron_cfg.get("lado", 4)), 2)
 		_patron_celdas_impar = _parsear_celdas_patron(p_patron_cfg.get("celdas_impar", []))
 		_patron_celdas_par = _parsear_celdas_patron(p_patron_cfg.get("celdas_par", p_patron_cfg.get("celdas", [])))
 
@@ -42,7 +45,7 @@ func configurar_nivel(p_capas_nivel: int, p_patron_cfg: Variant) -> void:
 			continue
 		var centro := Vector2.ZERO
 		for celda in celdas:
-			centro += _axial_a_plano(celda)
+			centro += _celda_a_plano(celda)
 		centro /= float(celdas.size())
 		_patron_centro.append(-centro)
 
@@ -50,7 +53,7 @@ func posicion_mundo(celda: Vector2i, capa: int) -> Vector3:
 	var centrado := Vector2.ZERO
 	if capa - 1 < _patron_centro.size():
 		centrado = _patron_centro[capa - 1]
-	var plano := (_axial_a_plano(celda) + _desplazamiento_capa(capa) + centrado) * SEPARACION_FICHAS
+	var plano := (_celda_a_plano(celda) + _desplazamiento_capa(capa) + centrado) * SEPARACION_FICHAS
 	return Vector3(
 		CENTRO_TABLERO.x + plano.x,
 		y_para_capa(capa),
@@ -66,11 +69,13 @@ func generar_celdas(capa: int) -> Array[Vector2i]:
 	match _patron_tipo:
 		"circulos":
 			return _celdas_circulos(capa)
-		"celdas", "manual":
+		"triangulo", "celdas", "manual":
 			var base := _patron_celdas_impar if capa % 2 == 1 else _patron_celdas_par
 			var celdas: Array[Vector2i] = []
 			celdas.append_array(base)
 			return celdas
+		"cuadrado":
+			return _celdas_cuadrado()
 		_:
 			return _celdas_circulos(capa)
 
@@ -91,6 +96,17 @@ func _parsear_celdas_patron(datos: Variant) -> Array[Vector2i]:
 func _desplazamiento_capa(capa: int) -> Vector2:
 	return OFFSET_IMPAR if capa % 2 == 1 else OFFSET_PAR
 
+func _celdas_cuadrado() -> Array[Vector2i]:
+	var celdas: Array[Vector2i] = []
+	var ultimo := _patron_lado_cuadrado - 1
+	for fila in range(_patron_lado_cuadrado):
+		for columna in range(_patron_lado_cuadrado):
+			var borde := columna == 0 or columna == ultimo or fila == 0 or fila == ultimo
+			if not borde:
+				continue
+			celdas.append(Vector2i(columna, fila))
+	return celdas
+
 func _celdas_circulos(capa: int) -> Array[Vector2i]:
 	var celdas: Array[Vector2i] = []
 	var desplazamiento := _desplazamiento_capa(capa)
@@ -102,6 +118,11 @@ func _celdas_circulos(capa: int) -> Array[Vector2i]:
 			if plano.length() <= _patron_radio + 0.0001:
 				celdas.append(celda)
 	return celdas
+
+func _celda_a_plano(celda: Vector2i) -> Vector2:
+	if _patron_tipo == "cuadrado":
+		return Vector2(float(celda.x), float(celda.y))
+	return _axial_a_plano(celda)
 
 func _axial_a_plano(celda: Vector2i) -> Vector2:
 	return Vector2(
