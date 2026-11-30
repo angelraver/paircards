@@ -188,6 +188,7 @@ donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` y `SEPARACION_FICHAS == D
 - **Derrota:** se intenta colocar un tipo nuevo sin slot libre.
 - Muestra mensaje breve y abre `panel_resultados` vía `ControladorResultados`.
 - `panel_resultados.gd` rellena su `LevelTitle` con `N\n<Título localizado>` en el idioma vigente y lo refresca si cambia `idioma_cambiado`.
+- Aparición de resultados: `FondoPanel` crece desde 50% de su escala centrado; al terminar, solo las monedas visibles aparecen en orden `moneda1` → `moneda2` → `moneda3`, cada una con el mismo efecto durante 0.7s.
 
 ## 7. Audio
 
