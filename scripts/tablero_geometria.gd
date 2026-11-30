@@ -2,7 +2,8 @@ class_name TableroGeometria
 extends RefCounted
 
 const RADIO_MAX_CAPA: float = 2.1
-const DESPLAZAMIENTO_INTERCALADO := Vector2(0.5, 0.28867513459481287)
+const OFFSET_IMPAR := Vector2.ZERO
+const OFFSET_PAR := Vector2(0.5, 0.28867513459481287)
 const DIAMETRO_FICHA: float = 0.132
 const SEPARACION_FICHAS: float = DIAMETRO_FICHA
 const SEPARACION_CAPAS: float = 0.026
@@ -14,8 +15,6 @@ const CENTRO_TABLERO := Vector3(0.0, 0.0, 0.16)
 var _capas_nivel: int = 1
 var _patron_tipo: String = "circulos"
 var _patron_radio: float = RADIO_MAX_CAPA
-var _patron_offset_impar: Vector2 = Vector2.ZERO
-var _patron_offset_par: Vector2 = DESPLAZAMIENTO_INTERCALADO
 var _patron_celdas_impar: Array[Vector2i] = []
 var _patron_celdas_par: Array[Vector2i] = []
 var _patron_centro: Array[Vector2] = []
@@ -24,8 +23,6 @@ func configurar_nivel(p_capas_nivel: int, p_patron_cfg: Variant) -> void:
 	_capas_nivel = maxi(p_capas_nivel, 1)
 	_patron_tipo = "circulos"
 	_patron_radio = RADIO_MAX_CAPA
-	_patron_offset_impar = Vector2.ZERO
-	_patron_offset_par = DESPLAZAMIENTO_INTERCALADO
 	_patron_celdas_impar.clear()
 	_patron_celdas_par.clear()
 
@@ -34,12 +31,6 @@ func configurar_nivel(p_capas_nivel: int, p_patron_cfg: Variant) -> void:
 	elif p_patron_cfg is Dictionary:
 		_patron_tipo = str(p_patron_cfg.get("tipo", "circulos"))
 		_patron_radio = float(p_patron_cfg.get("radio", RADIO_MAX_CAPA))
-		var off_i: Variant = p_patron_cfg.get("offset_impar", null)
-		if off_i is Array and off_i.size() >= 2:
-			_patron_offset_impar = Vector2(float(off_i[0]), float(off_i[1]))
-		var off_p: Variant = p_patron_cfg.get("offset_par", null)
-		if off_p is Array and off_p.size() >= 2:
-			_patron_offset_par = Vector2(float(off_p[0]), float(off_p[1]))
 		_patron_celdas_impar = _parsear_celdas_patron(p_patron_cfg.get("celdas_impar", []))
 		_patron_celdas_par = _parsear_celdas_patron(p_patron_cfg.get("celdas_par", p_patron_cfg.get("celdas", [])))
 
@@ -98,13 +89,7 @@ func _parsear_celdas_patron(datos: Variant) -> Array[Vector2i]:
 	return celdas
 
 func _desplazamiento_capa(capa: int) -> Vector2:
-	match _patron_tipo:
-		"circulos":
-			return Vector2.ZERO if capa % 2 == 1 else DESPLAZAMIENTO_INTERCALADO
-		"celdas", "manual":
-			return _patron_offset_impar if capa % 2 == 1 else _patron_offset_par
-		_:
-			return Vector2.ZERO if capa % 2 == 1 else DESPLAZAMIENTO_INTERCALADO
+	return OFFSET_IMPAR if capa % 2 == 1 else OFFSET_PAR
 
 func _celdas_circulos(capa: int) -> Array[Vector2i]:
 	var celdas: Array[Vector2i] = []

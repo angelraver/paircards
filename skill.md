@@ -91,11 +91,9 @@ Ejemplo actual:
 ```json
 {
   "1": { "capas": 3, "slots": 2, "score": 0, "fichas_n": 64, "fichas_t": ["a","b","c","d","e","f"],
-         "patron": { "tipo": "circulos", "radio": 2.1,
-                     "offset_impar": [0, 0], "offset_par": [0.5, 0.28867513459481287] } },
+         "patron": { "tipo": "circulos", "radio": 2.1 } },
   "2": { "capas": 6, "slots": 3, "score": 0, "fichas_n": 60, "fichas_t": ["a","b","c","d","e","f","g"],
          "patron": { "tipo": "celdas",
-                     "offset_impar": [0, 0], "offset_par": [0.5, 0.28867513459481287],
                      "celdas_impar": [[0,0],[-1,1],[0,1],[-2,2],[-1,2],[0,2],[-3,3],[-2,3],[-1,3],[0,3]],
                      "celdas_par": [[1,0],[0,1],[1,1],[-1,2],[0,2],[1,2],[-2,3],[-1,3],[0,3],[1,3]] } }
 }
@@ -123,8 +121,7 @@ Formatos soportados:
 ```json
 "patron": "circulos"
 // o parametrizado:
-"patron": { "tipo": "circulos", "radio": 2.1,
-            "offset_impar": [0, 0], "offset_par": [0.5, 0.28867513459481287] }
+"patron": { "tipo": "circulos", "radio": 2.1 }
 ```
 Genera una grilla hexagonal recortada a un círculo de radio `R` (en diámetros) y aplica el intercalado triangular entre capas (impares centradas, pares desplazadas al hueco triangular).
 
@@ -132,13 +129,11 @@ Genera una grilla hexagonal recortada a un círculo de radio `R` (en diámetros)
 ```json
 "patron": {
   "tipo": "celdas",
-  "offset_impar": [0, 0],
-  "offset_par": [0.5, 0.28867513459481287],
   "celdas_impar": [[q,r], ...],   // celdas de capas impares
   "celdas_par": [[q,r], ...]      // celdas de capas pares
 }
 ```
-Cada celda es `[q,r]` (o `{"q":..,"r":..}`). Se listan exactamente qué posiciones existen por paridad de capa. Es la forma más directa de “dibujar” disposiciones arbitrarias (triángulos, pirámides, cruces, formas raras) sin inventar fórmulas. Para mantener el intercalado/tapado parcial entre capas hay que usar el offset par al hueco triangular (`[0.5, sqrt(3)/6]`).
+Cada celda es `[q,r]` (o `{"q":..,"r":..}`). Se listan exactamente qué posiciones existen por paridad de capa. Es la forma más directa de “dibujar” disposiciones arbitrarias (triángulos, pirámides, cruces, formas raras) sin inventar fórmulas. El offset par al hueco triangular (`[0.5, sqrt(3)/6]`) es fijo y vive en `TableroGeometria.OFFSET_PAR`; las capas impares usan `TableroGeometria.OFFSET_IMPAR`.
 
 **Centrado automático:** `TableroGeometria` calcula el centroide de las celdas crudas por capa y aplica un offset de centrado (`_patron_centro`) en `posicion_mundo`. Los círculos ya tienen centroide en (0,0) por su fórmula; los patrones explícitos quedan centrados en el origen sin desplazarse de pantalla.
 
@@ -154,7 +149,7 @@ Cada celda es `[q,r]` (o `{"q":..,"r":..}`). Se listan exactamente qué posicion
 ### Detalles internos de `main.gd`
 - `scripts/ficha_tablero.gd` (`FichaTablero`): nodo 3D con la malla del GLB, un `StaticBody3D` + `CylinderShape3D` y `set_meta("ficha", self)` para recuperarla desde el raycast. Guarda `tipo`, `capa`, `celda`, `textura`, `material`, `libre`.
 - Texturas: se cargan una vez por nivel en `_texturas` y se aplican a la cara superior con `shaders/ficha_cara.gdshader`. Los iconos de la barra se renderizan en `SubViewport` con entorno transparente; las fichas acumuladas y sus placeholders usan `ESCALA_FICHAS_BARRA = 1.3`.
-- `scripts/tablero_geometria.gd` (`TableroGeometria`): `RADIO_MAX_CAPA` se mide en diámetros de ficha; `DIAMETRO_FICHA = 0.132`, `GROSOR_FICHA = 0.022`, `SEPARACION_CAPAS = 0.026`, `SEPARACION_FICHAS == DIAMETRO_FICHA`. El intercalado es `(0.5, sqrt(3)/6)` (`DESPLAZAMIENTO_INTERCALADO`). El tablero se centra con `CENTRO_TABLERO`, `ALTURA_PISO = -0.04` y la barra 3D queda en `ALTURA_PISO + 0.002`.
+- `scripts/tablero_geometria.gd` (`TableroGeometria`): `RADIO_MAX_CAPA` se mide en diámetros de ficha; `DIAMETRO_FICHA = 0.132`, `GROSOR_FICHA = 0.022`, `SEPARACION_CAPAS = 0.026`, `SEPARACION_FICHAS == DIAMETRO_FICHA`. El intercalado usa `OFFSET_IMPAR = (0, 0)` y `OFFSET_PAR = (0.5, sqrt(3)/6)`, definidos como constantes en el script (ya no en JSON). El tablero se centra con `CENTRO_TABLERO`, `ALTURA_PISO = -0.04` y la barra 3D queda en `ALTURA_PISO + 0.002`.
 - Colisión: las fichas usan `CAPA_COLISION_FICHAS = 2` (bit 2) para que el raycast no choque con el piso ni con otros objetos.
 - Animaciones: entrada en cascada (`ALTURA_CAIDA_INICIAL = 4.0`, `DURACION_CAIDA = 0.7`, `ESCALON_CAIDA_POR_CAPA = 0.12`, `ESPACIO_ENTRE_FICHAS = 0.05`) con capas inferiores primero; selección con salto vertical corto y vuelo en arco con dos vueltas sobre X (`DURACION_VUELO = 1.1`).
 - `scripts/efectos_partida.gd` (`EfectosPartida`): al resolver un combo instancia `smoke_puff_2d` en 2D sobre el slot y un `puntos_flotantes.tscn` con la etiqueta y el total.
