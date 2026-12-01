@@ -13,7 +13,6 @@ config_version=5
 config/name="Astralis"
 run/main_scene="uid://cokb2wqhdfvfb"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="uid://crspjtxgrtpp"
 
 [autoload]
 
