@@ -2,6 +2,7 @@ extends Control
 class_name PanelResultados
 
 signal reiniciar_solicitado
+signal siguiente_solicitado(nivel_id: int)
 
 const ESCALA_INICIAL_MONEDA: float = 0.5
 const DURACION_APARICION_MONEDA: float = 0.7
@@ -9,7 +10,8 @@ const DURACION_APARICION_MONEDA: float = 0.7
 @onready var fondo_desenfoque: Control = $FondoDesenfoque
 @onready var fondo_panel: TextureRect = $FondoPanel
 @onready var level_title: Label = $FondoPanel/LevelTitle
-@onready var boton_ok: TextureButton = $FondoPanel/BotonOk
+@onready var boton_next: TextureButton = $FondoPanel/BotonNext
+@onready var boton_home: TextureButton = $FondoPanel/BotonHome
 @onready var boton_reiniciar: TextureButton = $FondoPanel/BotonReiniciar
 @onready var moneda1: TextureRect = $FondoPanel/moneda1
 @onready var moneda2: TextureRect = $FondoPanel/moneda2
@@ -25,8 +27,10 @@ func _ready() -> void:
 	_ocultar_monedas()
 
 	# Conectar botones
-	if boton_ok:
-		boton_ok.pressed.connect(_on_boton_ok_pressed)
+	if boton_next:
+		boton_next.pressed.connect(_on_boton_next_pressed)
+	if boton_home:
+		boton_home.pressed.connect(_on_boton_home_pressed)
 	if boton_reiniciar:
 		boton_reiniciar.pressed.connect(_on_boton_reiniciar_pressed)
 
@@ -164,12 +168,15 @@ func _on_boton_reiniciar_pressed() -> void:
 	visible = false
 	reiniciar_solicitado.emit()
 
-func _on_boton_ok_pressed() -> void:
+func _on_boton_home_pressed() -> void:
 	audio_manager.play_ok()
 	_detener_animaciones_aparicion()
-	# premio invocado: revisar más adelante; mostrar premio_desbloqueado deshabilitado.
-	# if save_manager.premio_recien_desbloqueado != "":
-	# 	get_tree().change_scene_to_file("res://scenes/premio_desbloqueado.tscn")
-	# else:
 	save_manager.entrar_desde_main = true
 	get_tree().change_scene_to_file("res://scenes/seleccion_niveles.tscn")
+
+
+func _on_boton_next_pressed() -> void:
+	audio_manager.play_ok()
+	_detener_animaciones_aparicion()
+	visible = false
+	siguiente_solicitado.emit(_nivel_id_actual + 1)

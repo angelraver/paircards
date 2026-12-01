@@ -10,6 +10,9 @@ const INICIO_MOVIMIENTO_LOGO := 3.0
 
 @export var duracion_desenfoque := 2.0
 @export var parametro_desenfoque: StringName = &"nivel_desenfoque"
+@export var umbral_arrastre := 10.0
+@export var duracion_enfocar_fondo := 0.2
+@export var duracion_restaurar_desenfoque := 0.35
 
 @onready var fondo: TextureRect = $Fondo
 @onready var fondo_desenfoque: CanvasItem = $Fondo/FondoDesenfoque
@@ -21,6 +24,10 @@ var _intro_animando := false
 var _desenfoque_iniciado := false
 var _material_desenfoque: ShaderMaterial
 var _tween_desenfoque: Tween
+var _arrastre_iniciado := false
+var _origen_arrastre := Vector2.ZERO
+var _mouse_arrastrando := false
+var _indice_touch_arrastre := -1
 
 
 func _ready() -> void:
@@ -100,34 +107,113 @@ func _iniciar_desenfoque() -> void:
 	if _desenfoque_iniciado or _material_desenfoque == null:
 		return
 	_desenfoque_iniciado = true
+	_aplicar_valor_desenfoque(0.0)
+	_animar_desenfoque(_valor_desenfoque_objetivo, duracion_desenfoque)
+
+
+func _animar_desenfoque(valor: float, duracion: float) -> void:
+	if _material_desenfoque == null:
+		return
 	if _tween_desenfoque != null and _tween_desenfoque.is_valid():
 		_tween_desenfoque.kill()
-	_aplicar_valor_desenfoque(0.0)
 	var ruta := "shader_parameter/" + String(parametro_desenfoque)
 	_tween_desenfoque = create_tween()
 	_tween_desenfoque.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_tween_desenfoque.tween_property(_material_desenfoque, ruta, _valor_desenfoque_objetivo, duracion_desenfoque)
+	_tween_desenfoque.tween_property(_material_desenfoque, ruta, valor, duracion)
 
 
 func _gui_input(event: InputEvent) -> void:
-	_skip_intro_on_input(event)
+	if _skip_intro_on_input(event):
+		accept_event()
+		return
+	if _procesar_arrastre(event):
+		accept_event()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	_skip_intro_on_input(event)
 
 
-func _skip_intro_on_input(event: InputEvent) -> void:
+func _skip_intro_on_input(event: InputEvent) -> bool:
 	if not _intro_animando:
-		return
+		return false
 	if event is InputEventMouseButton:
 		var mouse := event as InputEventMouseButton
 		if mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT:
 			_finalizar_intro()
+			return true
 	elif event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
 			_finalizar_intro()
+			return true
+	return false
+
+
+func _procesar_arrastre(event: InputEvent) -> bool:
+	if _intro_animando or _material_desenfoque == null:
+		return false
+	if event is InputEventMouseButton:
+		var mouse := event as InputEventMouseButton
+		if mouse.button_index != MOUSE_BUTTON_LEFT:
+			return false
+		if mouse.pressed:
+			if _sobre_boton(mouse.position):
+				return false
+			_mouse_arrastrando = true
+			_indice_touch_arrastre = -1
+			_origen_arrastre = mouse.position
+			_arrastre_iniciado = false
+		elif _mouse_arrastrando:
+			_mouse_arrastrando = false
+			_finalizar_arrastre()
+		else:
+			return false
+		return true
+	if event is InputEventMouseMotion and _mouse_arrastrando:
+		_actualizar_arrastre(event.position)
+		return true
+	if event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		if touch.pressed:
+			if _indice_touch_arrastre != -1 or _sobre_boton(touch.position):
+				return false
+			_indice_touch_arrastre = touch.index
+			_mouse_arrastrando = false
+			_origen_arrastre = touch.position
+			_arrastre_iniciado = false
+		elif touch.index == _indice_touch_arrastre:
+			_indice_touch_arrastre = -1
+			_finalizar_arrastre()
+		else:
+			return false
+		return true
+	if event is InputEventScreenDrag:
+		var drag := event as InputEventScreenDrag
+		if drag.index == _indice_touch_arrastre:
+			_actualizar_arrastre(drag.position)
+			return true
+	return false
+
+
+func _sobre_boton(posicion: Vector2) -> bool:
+	return start.get_global_rect().has_point(posicion) or boton_options.get_global_rect().has_point(posicion)
+
+
+func _actualizar_arrastre(posicion: Vector2) -> void:
+	if _arrastre_iniciado:
+		return
+	if posicion.distance_to(_origen_arrastre) < umbral_arrastre:
+		return
+	_arrastre_iniciado = true
+	_animar_desenfoque(0.0, duracion_enfocar_fondo)
+
+
+func _finalizar_arrastre() -> void:
+	if not _arrastre_iniciado:
+		return
+	_arrastre_iniciado = false
+	_animar_desenfoque(_valor_desenfoque_objetivo, duracion_restaurar_desenfoque)
 
 
 func _on_start_pressed() -> void:

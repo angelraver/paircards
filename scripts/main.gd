@@ -169,6 +169,9 @@ func _ready() -> void:
 		reiniciar_nivel
 	)
 
+	if panel_resultados and not panel_resultados.siguiente_solicitado.is_connected(_on_siguiente_nivel_solicitado):
+		panel_resultados.siguiente_solicitado.connect(_on_siguiente_nivel_solicitado)
+
 	if boton_pausa and not boton_pausa.is_connected("pressed", _on_boton_pausa_pressed):
 		boton_pausa.pressed.connect(_on_boton_pausa_pressed)
 
@@ -1093,8 +1096,22 @@ func mostrar_panel_resultados(nivel_superado: bool = false) -> void:
 	if ctrl_resultados:
 		ctrl_resultados.mostrar(nivel_actual, _puntaje_nivel, nivel_superado, _score_nivel)
 
+
 func reiniciar_nivel() -> void:
 	_cargar_nivel(nivel_actual)
+
+
+func _on_siguiente_nivel_solicitado(nivel_id: int) -> void:
+	var total_niveles: int = save_manager.obtener_total_niveles()
+	if total_niveles <= 0:
+		total_niveles = _niveles_config.size()
+	if nivel_id < 1 or (total_niveles > 0 and nivel_id > total_niveles):
+		save_manager.entrar_desde_main = true
+		get_tree().change_scene_to_file("res://scenes/seleccion_niveles.tscn")
+		return
+	save_manager.nivel_actual_seleccionado = nivel_id
+	_cargar_nivel(nivel_id)
+
 
 # ============================================================================
 #  PAUSA

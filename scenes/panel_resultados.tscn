@@ -3,8 +3,9 @@
 [ext_resource type="Shader" uid="uid://8qepyr3ykt3f" path="res://shaders/desenfoque.gdshader" id="1_diad0"]
 [ext_resource type="Script" uid="uid://u6rxejfub056" path="res://scripts/panel_resultados.gd" id="1_pqqu8"]
 [ext_resource type="Texture2D" uid="uid://bm7mol6ykjf20" path="res://assets/images/ui/panel_level.webp" id="2_pqqu8"]
-[ext_resource type="Texture2D" uid="uid://jhj0a7w0037q" path="res://assets/images/ui/button_ok.webp" id="3_shjp8"]
 [ext_resource type="Texture2D" uid="uid://b2yo20fj28882" path="res://assets/images/ui/button_restart.webp" id="4_3qrhc"]
+[ext_resource type="Texture2D" uid="uid://luec2ap6lw8p" path="res://assets/images/ui/button_arrow.webp" id="4_n6dru"]
+[ext_resource type="Texture2D" uid="uid://caq1gbx3rmq4k" path="res://assets/images/ui/button_home.webp" id="5_qlpwe"]
 [ext_resource type="Texture2D" uid="uid://dwu0csmyvqm0t" path="res://assets/images/ui/moneda.webp" id="7_sg6qk"]
 [ext_resource type="FontFile" uid="uid://u2hb0k6844dv" path="res://assets/fonts/Title Wave Regular.ttf" id="8_at4u4"]
 
@@ -50,20 +51,30 @@ texture = ExtResource("2_pqqu8")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="BotonOk" type="TextureButton" parent="FondoPanel" unique_id=1867106166]
+[node name="BotonNext" type="TextureButton" parent="FondoPanel" unique_id=1867106166]
 layout_mode = 0
-offset_left = 500.99997
-offset_top = 755.74994
-offset_right = 601.0
-offset_bottom = 853.74994
-texture_normal = ExtResource("3_shjp8")
+offset_left = 532.25
+offset_top = 753.24994
+offset_right = 632.25
+offset_bottom = 851.24994
+texture_normal = ExtResource("4_n6dru")
+flip_h = true
+
+[node name="BotonHome" type="TextureButton" parent="FondoPanel" unique_id=1189600275]
+layout_mode = 0
+offset_left = 352.49997
+offset_top = 751.74994
+offset_right = 452.49997
+offset_bottom = 851.74994
+texture_normal = ExtResource("5_qlpwe")
+stretch_mode = 5
 
 [node name="BotonReiniciar" type="TextureButton" parent="FondoPanel" unique_id=2123654980]
 layout_mode = 0
-offset_left = 201.25
-offset_top = 753.75
-offset_right = 301.25
-offset_bottom = 853.75
+offset_left = 168.75003
+offset_top = 751.25006
+offset_right = 268.75006
+offset_bottom = 851.25006
 texture_normal = ExtResource("4_3qrhc")
 
 [node name="LevelTitle" type="Label" parent="FondoPanel" unique_id=824942999]
