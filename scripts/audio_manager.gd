@@ -93,6 +93,7 @@ func ensure_game_bgm(id_juego: String = "") -> void:
 	_activar_bgm(theme)
 
 func _cargar_temas_juego() -> void:
+	temas_juego.clear()
 	var dir := DirAccess.open("res://assets/sounds/themes/")
 	if dir == null:
 		push_warning("AudioManager: no se pudo abrir la carpeta de themes")
@@ -100,11 +101,15 @@ func _cargar_temas_juego() -> void:
 	dir.list_dir_begin()
 	var archivo := dir.get_next()
 	while archivo != "":
-		if archivo.get_extension().to_lower() == "ogg":
-			var ruta := "res://assets/sounds/themes/" + archivo
-			var stream := load(ruta) as AudioStream
-			if stream != null:
-				temas_juego.append(stream)
+		var es_ogg := archivo.get_extension().to_lower() == "ogg"
+		var es_ogg_import := archivo.to_lower().ends_with(".ogg.import")
+		if es_ogg or es_ogg_import:
+			var nombre := archivo.replace(".import", "")
+			var ruta := "res://assets/sounds/themes/" + nombre
+			if ResourceLoader.exists(ruta):
+				var stream := load(ruta) as AudioStream
+				if stream != null and not temas_juego.has(stream):
+					temas_juego.append(stream)
 		archivo = dir.get_next()
 	dir.list_dir_end()
 
