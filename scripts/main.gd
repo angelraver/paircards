@@ -127,6 +127,8 @@ var _slots_materiales: Array[ShaderMaterial] = []
 # ============================================================================
 func _ready() -> void:
 	randomize()
+	if audio_manager.bgm_player:
+		audio_manager.bgm_player.volume_db = linear_to_db(db_to_linear(audio_manager.MUSIC_VOLUME_DB) * 0.5)
 	if OS.is_debug_build():
 		ComboPuntos.verificar_reglas()
 
