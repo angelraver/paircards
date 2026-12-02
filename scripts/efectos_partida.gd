@@ -103,19 +103,60 @@ func mostrar_puntos_flotantes_arriba_derecha(
 	_animar_puntos_flotantes(fx, -DESPLAZAMIENTO_PUNTOS_ESQUINA, DURACION_PUNTOS_ESQUINA)
 
 
+func mostrar_penalizacion_en_slot(indice_slot: int) -> void:
+	if _capa_efectos == null or indice_slot < 0 or indice_slot >= _slots.size():
+		return
+	var fx := _instanciar_texto("-5%")
+	if fx == null:
+		return
+	var etiqueta := fx.get_node_or_null("Label") as Label
+
+	var rect_slot := _slots[indice_slot].get_global_rect()
+	var pantalla := get_viewport().get_visible_rect().size
+	var centro := Vector2(
+		rect_slot.get_center().x,
+		pantalla.y - ALTO_BARRA + rect_slot.position.y
+	)
+	fx.global_position = centro
+	if etiqueta:
+		etiqueta.add_theme_color_override("font_color", Color.DARK_RED)
+		etiqueta.position = Vector2(-etiqueta.size.x * 0.5, -etiqueta.size.y)
+
+	_animar_puntos_flotantes(fx, -90.0)
+
+
+func mostrar_perfecto_en_barra() -> void:
+	if _capa_efectos == null:
+		return
+	var fx := _instanciar_texto("PERFECTO\n+10%")
+	if fx == null:
+		return
+	var etiqueta := fx.get_node_or_null("Label") as Label
+	var pantalla := get_viewport().get_visible_rect().size
+	fx.global_position = Vector2(pantalla.x * 0.5, pantalla.y - ALTO_BARRA)
+	if etiqueta:
+		etiqueta.position = Vector2(-etiqueta.size.x * 0.5, -etiqueta.size.y)
+
+	_animar_puntos_flotantes(fx, -90.0, DURACION_PUNTOS_ESQUINA)
+
+
 func _instanciar_puntos_flotantes(
 	puntos: int,
 	con_signo: bool,
 	texto_etiqueta: String
 ) -> Control:
+	var texto := ("+%d" % puntos) if con_signo else str(puntos)
+	if texto_etiqueta != "":
+		texto = "%s\n%s" % [texto_etiqueta, texto]
+	return _instanciar_texto(texto)
+
+
+func _instanciar_texto(texto: String) -> Control:
 	var fx := PUNTOS_FLOTANTES_ESCENA.instantiate() as Control
 	if fx == null:
 		return null
 	var etiqueta := fx.get_node_or_null("Label") as Label
 	if etiqueta:
-		var texto := ("+%d" % puntos) if con_signo else str(puntos)
-		if texto_etiqueta != "":
-			texto = "%s\n%s" % [texto_etiqueta, texto]
 		etiqueta.text = texto
 		etiqueta.reset_size()
 	_capa_efectos.add_child(fx)

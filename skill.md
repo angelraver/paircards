@@ -181,11 +181,13 @@ donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` para los patrones hexagon
   - Acumulación `>= 2` en el slot: desaparece al expirar la ventana sin nueva coincidencia o al romperse el combo por seleccionar otra cara; muestra humo y total de puntos.
   - Acumulación `1` (solitaria): permanece en su slot.
   - Cambiar de cara/foco rompe el combo activo previo (resolviéndolo según regla anterior).
-- **Puntos flotantes:** instancia `scenes/puntos_flotantes.tscn` en capa de efectos; muestra `+N` al aterrizar una acumulación (`N = contador-1`) y, al resolverse el combo, `ETIQUETA` en una línea y `PUNTOS` en la siguiente.
+- **Puntos flotantes:** instancia `scenes/puntos_flotantes.tscn` en capa de efectos; muestra `+N` al aterrizar una acumulación (`N = contador-1`) y, al resolverse el combo, `ETIQUETA` en una línea y `PUNTOS` en la siguiente. `mostrar_perfecto_en_barra()` reutiliza la escena para el mensaje `PERFECTO\n+10%` que emerge del centro superior de la barra.
 - **Título en partida:** `scripts/titulo_partida.gd` (`TituloPartida`) rellena `$UI/LevelTitle` al cargar/reiniciar con `Nivel N\n<Título localizado>` usando `game_manager.obtener_titulo_nivel(...)`. Permanece 3s, se desvanece en 1s y luego se reutiliza para el mensaje breve de victoria/derrota.
 
 ### Fin de partida
 - **Victoria:** tablero vacío, aunque queden fichas huérfanas en la barra.
+- **Bonus barra libre (`PERFECTO`):** al ganar con todos los slots de la barra vacíos, se suma `round(10% del puntaje actual)` y se muestra `PERFECTO\n+10%` desde el centro superior de la barra con `EfectosPartida.mostrar_perfecto_en_barra()` (antes de abrir resultados, para que el total lo incluya).
+- **Penalización por slots ocupados:** si al ganar quedan fichas huérfanas, cada slot ocupado resta `round(5% del puntaje)` y dispara un `-5%` flotante sobre su slot con `EfectosPartida.mostrar_penalizacion_en_slot()`.
 - **Derrota:** se intenta colocar un tipo nuevo sin slot libre.
 - Muestra mensaje breve y abre `panel_resultados` vía `ControladorResultados`.
 - `panel_resultados.gd` rellena su `LevelTitle` con `N\n<Título localizado>` en el idioma vigente y lo refresca si cambia `idioma_cambiado`.

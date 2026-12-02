@@ -18,6 +18,8 @@ const MARGEN_ICONO_BARRA: float = 3.0 * ESCALA_FICHAS_BARRA
 const TAMANO_CAMARA_ICONO: float = 0.14
 
 const ALTO_BARRA: float = 200.0
+const BONUS_BARRA_LIBRE: float = 0.10
+const PENALIZACION_SLOT_OCUPADO: float = 0.05
 
 const OSCURIDAD_BASE_CAPAS: Array[float] = [0.10, 0.30, 0.40, 0.50, 0.60]
 
@@ -1069,6 +1071,39 @@ func _on_idioma_cambiado(_nuevo_idioma: String) -> void:
 	if not _juego_terminado:
 		_titulo.actualizar_nivel(nivel_actual)
 
+func _barra_esta_libre() -> bool:
+	for tipo in _barra_tipos:
+		if tipo != 0:
+			return false
+	return true
+
+func _aplicar_bonus_barra_libre() -> void:
+	var bonus := roundi(_puntaje_nivel * BONUS_BARRA_LIBRE)
+	_puntaje_nivel += bonus
+	if ui_puntaje:
+		ui_puntaje.establecer_puntaje(_puntaje_nivel)
+	if _efectos:
+		_efectos.mostrar_perfecto_en_barra()
+
+func _slots_ocupados() -> Array[int]:
+	var indices: Array[int] = []
+	for i in range(_barra_tipos.size()):
+		if _barra_tipos[i] != 0:
+			indices.append(i)
+	return indices
+
+func _aplicar_penalizaciones_slots() -> void:
+	var ocupados := _slots_ocupados()
+	if ocupados.is_empty():
+		return
+	var penalizacion := roundi(_puntaje_nivel * PENALIZACION_SLOT_OCUPADO)
+	for indice in ocupados:
+		_puntaje_nivel = maxi(_puntaje_nivel - penalizacion, 0)
+		if _efectos:
+			_efectos.mostrar_penalizacion_en_slot(indice)
+	if ui_puntaje:
+		ui_puntaje.establecer_puntaje(_puntaje_nivel)
+
 func _finalizar_partida(victoria: bool) -> void:
 	if _juego_terminado:
 		return
@@ -1078,6 +1113,10 @@ func _finalizar_partida(victoria: bool) -> void:
 		if audio_manager:
 			audio_manager.play_welldone()
 		_titulo.mostrar_mensaje("¡Nivel completado!")
+		if _barra_esta_libre():
+			_aplicar_bonus_barra_libre()
+		else:
+			_aplicar_penalizaciones_slots()
 	else:
 		if audio_manager:
 			audio_manager.play_fail()
