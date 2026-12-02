@@ -691,7 +691,7 @@ func _romper_combo() -> void:
 		_puntaje_nivel += combo_acumulado
 		if ui_puntaje:
 			ui_puntaje.establecer_puntaje(_puntaje_nivel)
-		_efectos.mostrar_puntos_flotantes_en_slot(_combo_slot, combo_acumulado, false, str(resultado_combo["etiqueta"]))
+		_efectos.mostrar_puntos_flotantes_arriba_derecha(combo_acumulado, false, str(resultado_combo["etiqueta"]))
 		if _combo_slot >= 0 and _combo_slot < _slots.size() and camara != null:
 			var slot := _slots[_combo_slot]
 			var rect_slot := slot.get_global_rect()

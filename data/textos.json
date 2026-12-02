@@ -13,5 +13,100 @@
 		"es": "Pausa",
 		"en": "Pause",
 		"pt": "Pausa"
+	},
+	"combo_2": {
+		"es": "PAR CELESTIAL",
+		"en": "CELESTIAL PAIR",
+		"pt": "PAR CELESTIAL"
+	},
+	"combo_3": {
+		"es": "FANTÁSTICO",
+		"en": "FANTASTIC",
+		"pt": "FANTÁSTICO"
+	},
+	"combo_4": {
+		"es": "IMPRESIONANTE",
+		"en": "IMPRESSIVE",
+		"pt": "IMPRESSIONANTE"
+	},
+	"combo_5": {
+		"es": "PRODIGIOSO",
+		"en": "PRODIGIOUS",
+		"pt": "PRODIGIOSO"
+	},
+	"combo_6": {
+		"es": "ASTRONÓMICO",
+		"en": "ASTRONOMICAL",
+		"pt": "ASTRONÔMICO"
+	},
+	"combo_7": {
+		"es": "SUPERNOVA",
+		"en": "SUPERNOVA",
+		"pt": "SUPERNOVA"
+	},
+	"combo_8": {
+		"es": "CÓSMICO",
+		"en": "COSMIC",
+		"pt": "CÓSMICO"
+	},
+	"combo_9": {
+		"es": "SINGULARIDAD",
+		"en": "SINGULARITY",
+		"pt": "SINGULARIDADE"
+	},
+	"combo_10": {
+		"es": "TRASCENDENTE",
+		"en": "TRANSCENDENT",
+		"pt": "TRANSCENDENTE"
+	},
+	"combo_11": {
+		"es": "ESTELAR",
+		"en": "STELLAR",
+		"pt": "ESTELAR"
+	},
+	"combo_12": {
+		"es": "GALÁCTICO",
+		"en": "GALACTIC",
+		"pt": "GALÁCTICO"
+	},
+	"combo_13": {
+		"es": "APOTEÓSICO",
+		"en": "APOTHEOSIC",
+		"pt": "APOTEÓTICO"
+	},
+	"combo_14": {
+		"es": "MAGISTRAL",
+		"en": "MASTERFUL",
+		"pt": "MAGISTRAL"
+	},
+	"combo_15": {
+		"es": "NEBULOSO",
+		"en": "NEBULOUS",
+		"pt": "NEBULOSO"
+	},
+	"combo_16": {
+		"es": "TITÁNICO",
+		"en": "TITANIC",
+		"pt": "TITÂNICO"
+	},
+	"combo_17": {
+		"es": "SUBLIME",
+		"en": "SUBLIME",
+		"pt": "SUBLIME"
+	},
+	"combo_18": {
+		"es": "INFINITO",
+		"en": "INFINITE",
+		"pt": "INFINITO"
+	},
+	"combo_19": {
+		"es": "ORBITAL",
+		"en": "ORBITAL",
+		"pt": "ORBITAL"
+	},
+	"combo_20": {
+		"es": "COLOSAL",
+		"en": "COLOSSAL",
+		"pt": "COLOSSAL"
 	}
 }
