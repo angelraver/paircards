@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://caq1gbx3rmq4k" path="res://assets/images/ui/button_home.webp" id="2_76n8m"]
 [ext_resource type="Texture2D" uid="uid://mtlj05ljmuny" path="res://assets/images/fondodia.webp" id="2_l3jjv"]
 [ext_resource type="Shader" uid="uid://8qepyr3ykt3f" path="res://shaders/desenfoque.gdshader" id="3_ybnht"]
+[ext_resource type="Texture2D" uid="uid://cxhagnm8e8jrk" path="res://assets/images/ui/button_gen.webp" id="5_hbjh1"]
+[ext_resource type="FontFile" uid="uid://u2hb0k6844dv" path="res://assets/fonts/Title Wave Regular.ttf" id="6_s7aua"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hbjh1"]
 shader = ExtResource("3_ybnht")
@@ -56,6 +58,30 @@ offset_bottom = 602.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("2_76n8m")
+
+[node name="BotonAyuda" type="TextureButton" parent="." unique_id=651364727]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -144.0
+offset_top = 1144.0
+offset_right = -44.0
+offset_bottom = 1244.0
+grow_horizontal = 0
+focus_mode = 0
+texture_normal = ExtResource("5_hbjh1")
+
+[node name="Label" type="Label" parent="BotonAyuda" unique_id=371891511]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0.9764706, 0.83137256, 0.4745098, 1)
+theme_override_fonts/font = ExtResource("6_s7aua")
+theme_override_font_sizes/font_size = 74
+text = "?"
 
 [node name="ContentContainer" type="Control" parent="." unique_id=1067428972]
 anchors_preset = 0

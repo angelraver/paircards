@@ -1,5 +1,7 @@
 extends Node3D
 
+signal toque_valido(pos_2d: Vector2)
+
 const RADIO_MAX_CAPA: float = 2.1
 const CAPACIDAD_BARRA: int = 5
 const TIEMPO_COMBO: float = ComboPuntos.VENTANA_COMBO_SEG
@@ -68,6 +70,7 @@ var _fichas_config: Dictionary = {}
 @onready var main_audio: MainAudio = $MainAudio as MainAudio
 @onready var boton_pausa: TextureButton = $UI/BotonPausa
 @onready var panel_pausa: PanelPausa = $UI/PanelPausa as PanelPausa
+@onready var tutorial_demo: TutorialDemoController = $TutorialDemoController as TutorialDemoController
 
 # ============================================================================
 #  ESTADO DEL JUEGO
@@ -109,6 +112,8 @@ var _slots_en_vuelo: Array[int] = []
 var _juego_terminado: bool = false
 var _animando_entrada: bool = false
 var _pendientes_entrada: int = 0
+var demo_bloquea_input: bool = false
+var _es_tutorial: bool = false
 
 var _fichas_por_capa: Array[int] = []
 var _total_fichas: int = 0
@@ -128,7 +133,10 @@ var _slots_materiales: Array[ShaderMaterial] = []
 #  CICLO DE VIDA
 # ============================================================================
 func _ready() -> void:
-	randomize()
+	_es_tutorial = bool(save_manager.modo_tutorial)
+	if _es_tutorial:
+		save_manager.nivel_actual_seleccionado = 1
+	_preparar_azar()
 	if audio_manager.bgm_player:
 		audio_manager.bgm_player.volume_db = linear_to_db(db_to_linear(audio_manager.MUSIC_VOLUME_DB) * 0.5)
 	if OS.is_debug_build():
@@ -162,6 +170,10 @@ func _ready() -> void:
 	_titulo.configurar(ui_level_title)
 	_crear_timer_combo()
 
+	if tutorial_demo:
+		_configurar_tutorial_demo()
+		tutorial_demo.configurar(self, ui_capa)
+
 	ctrl_resultados = ControladorResultados.new()
 	add_child(ctrl_resultados)
 	ctrl_resultados.configurar(
@@ -188,6 +200,34 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if audio_manager:
 		audio_manager.detener_bgm()
+
+func _preparar_azar() -> void:
+	if _es_tutorial or (tutorial_demo and (tutorial_demo.grabar_secuencia or tutorial_demo.reproducir_secuencia)):
+		var semilla := 12345
+		if tutorial_demo:
+			semilla = tutorial_demo.obtener_semilla()
+		seed(semilla)
+	else:
+		randomize()
+
+func _configurar_tutorial_demo() -> void:
+	if tutorial_demo == null:
+		return
+	if _es_tutorial:
+		tutorial_demo.grabar_secuencia = false
+		tutorial_demo.reproducir_secuencia = true
+		tutorial_demo.modo_tutorial = true
+		tutorial_demo.volver_a_seleccion_al_saltar = true
+		tutorial_demo.texto_boton_saltar = "1ENTENDIDO"
+		tutorial_demo.cursor_textura = preload("res://assets/images/ui/pointer.webp")
+		if FileAccess.file_exists("res://tutorial_demo.json"):
+			tutorial_demo.archivo_secuencia = "res://tutorial_demo.json"
+		demo_bloquea_input = true
+	else:
+		tutorial_demo.grabar_secuencia = false
+		tutorial_demo.reproducir_secuencia = false
+		tutorial_demo.modo_tutorial = false
+		demo_bloquea_input = false
 
 # ============================================================================
 #  CARGA DE RECURSOS Y CONFIGURACIÓN
@@ -393,11 +433,21 @@ func _cargar_nivel(n: int) -> void:
 	_limpiar_tablero()
 	_efectos.limpiar()
 
-	_titulo.actualizar_nivel(n)
+	if not _es_tutorial:
+		_titulo.actualizar_nivel(n)
+	else:
+		_titulo.ocultar()
 	if ctrl_resultados:
 		ctrl_resultados.reset()
 	if ui_level_number:
+		ui_level_number.visible = not _es_tutorial
 		ui_level_number.establecer_nivel(n)
+	if ui_puntaje:
+		ui_puntaje.visible = not _es_tutorial
+	if ui_level_title:
+		ui_level_title.visible = not _es_tutorial
+	if boton_pausa:
+		boton_pausa.visible = not _es_tutorial
 
 	_generar_fichas()
 	_animar_entrada_fichas()
@@ -521,7 +571,8 @@ func _animar_entrada_fichas() -> void:
 
 	var todas_fichas: Array = _fichas_tablero.duplicate()
 	todas_fichas.sort_custom(Callable(self, "_ordenar_entrada_ficha"))
-	randomize()
+	if tutorial_demo == null or not (tutorial_demo.grabar_secuencia or tutorial_demo.reproducir_secuencia):
+		randomize()
 
 	var delay_actual: float = 0.0
 	for ficha in todas_fichas:
@@ -547,12 +598,14 @@ func _on_entrada_ficha_terminada() -> void:
 	if _pendientes_entrada <= 0:
 		_animando_entrada = false
 		_visibilidad.actualizar(_fichas_tablero)
+		if tutorial_demo:
+			tutorial_demo.notificar_tablero_listo()
 
 # ============================================================================
 #  INPUT Y SELECCIÓN
 # ============================================================================
 func _unhandled_input(event: InputEvent) -> void:
-	if _juego_terminado or get_tree().paused:
+	if demo_bloquea_input or _juego_terminado or get_tree().paused:
 		return
 	if _animando_entrada:
 		return
@@ -582,6 +635,7 @@ func _intentar_seleccionar(pos_2d: Vector2) -> void:
 		return
 
 	_seleccionar_ficha(ficha)
+	toque_valido.emit(pos_2d)
 
 func _ficha_bajo_punto(pos_2d: Vector2) -> FichaTablero:
 	if camara == null:
@@ -1068,7 +1122,7 @@ func _limpiar_tablero() -> void:
 		hijo.queue_free()
 
 func _on_idioma_cambiado(_nuevo_idioma: String) -> void:
-	if not _juego_terminado:
+	if not _juego_terminado and not _es_tutorial:
 		_titulo.actualizar_nivel(nivel_actual)
 
 func _barra_esta_libre() -> bool:
@@ -1156,6 +1210,8 @@ func _on_siguiente_nivel_solicitado(nivel_id: int) -> void:
 #  PAUSA
 # ============================================================================
 func _on_boton_pausa_pressed() -> void:
+	if demo_bloquea_input:
+		return
 	if _juego_terminado:
 		return
 	if panel_resultados and panel_resultados.visible:

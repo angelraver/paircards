@@ -34,6 +34,7 @@ var _niveles_visibles: Array[int] = []
 @onready var fondo: TextureRect = $Fondo
 @onready var content_container: Control = $ContentContainer
 @onready var boton_home: TextureButton = $BotonHome
+@onready var boton_ayuda: BaseButton = get_node_or_null("BotonAyuda") as BaseButton
 
 var _chunks: Array[LevelSequenceChunk] = []
 var _scale_factor: float = 1.0
@@ -55,6 +56,8 @@ var _tween_entrada: Tween
 func _ready() -> void:
 	if not boton_home.pressed.is_connected(_on_boton_home_pressed):
 		boton_home.pressed.connect(_on_boton_home_pressed)
+	if boton_ayuda and not boton_ayuda.pressed.is_connected(_on_boton_ayuda_pressed):
+		boton_ayuda.pressed.connect(_on_boton_ayuda_pressed)
 	FondoDinamico.aplicar(fondo)
 	_recalcular_layout()
 
@@ -404,6 +407,14 @@ func _on_nivel_seleccionado(numero_nivel: int) -> void:
 	var escena_destino: String = str(config.get("escena_juego", ""))
 	if escena_destino != "" and ResourceLoader.exists(escena_destino):
 		get_tree().change_scene_to_file(escena_destino)
+
+
+func _on_boton_ayuda_pressed() -> void:
+	if _tap_bloqueado:
+		return
+	save_manager.modo_tutorial = true
+	audio_manager.play_ok()
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
 func _on_boton_home_pressed() -> void:

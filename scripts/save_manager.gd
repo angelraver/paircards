@@ -17,6 +17,7 @@ var nivel_actual_seleccionado: int = 1
 var pagina_niveles: int = 1
 var premio_recien_desbloqueado: String = ""
 var entrar_desde_main: bool = false
+var modo_tutorial: bool = false
 
 
 func _ready() -> void:

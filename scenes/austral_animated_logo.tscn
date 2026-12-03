@@ -129,4 +129,4 @@ grow_vertical = 0
 theme_override_colors/font_color = Color(0.47486484, 0.69604367, 0.99999243, 1)
 theme_override_constants/shadow_outline_size = 0
 theme_override_fonts/font = ExtResource("4_0pxjp")
-text = "ver 0.0.2"
+text = "ver 0.0.3"

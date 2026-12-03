@@ -184,6 +184,11 @@ donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` para los patrones hexagon
 - **Puntos flotantes:** instancia `scenes/puntos_flotantes.tscn` en capa de efectos; muestra `+N` al aterrizar una acumulación (`N = contador-1`) y, al resolverse el combo, `ETIQUETA` en una línea y `PUNTOS` en la siguiente. `mostrar_perfecto_en_barra()` reutiliza la escena para el mensaje `PERFECTO\n+10%` que emerge del centro superior de la barra.
 - **Título en partida:** `scripts/titulo_partida.gd` (`TituloPartida`) rellena `$UI/LevelTitle` al cargar/reiniciar con `Nivel N\n<Título localizado>` usando `game_manager.obtener_titulo_nivel(...)`. Permanece 3s, se desvanece en 1s y luego se reutiliza para el mensaje breve de victoria/derrota.
 
+### Attract Mode / Tutorial (`TutorialDemoController`)
+Nodo hijo de `main.tscn`. Se configura desde el inspector:
+- `grabar_secuencia`: registra cada `toque_valido` (emitido por `main.gd`) con tiempo acumulado y posición normalizada; guarda/actualiza `res://tutorial_demo.json` en cada toque. Usa `semilla` fija para que el tablero grabado se pueda reconstruir.
+- `reproducir_secuencia`: lee el JSON (nivel + semilla + eventos), fija la semilla antes de generar el nivel, bloquea el input del tablero (`demo_bloquea_input`), mueve un cursor hacia cada toque y lo dispara con `_intentar_seleccionar`. Los eventos con `cartel` pausan el árbol/temporizador de la demo hasta auto-avanzar (`duracion_cartel`) o tocar. El botón `Saltar demo` finaliza, limpia el estado y recarga el nivel (o vuelve a selección si `volver_a_seleccion_al_saltar`).
+
 ### Fin de partida
 - **Victoria:** tablero vacío, aunque queden fichas huérfanas en la barra.
 - **Bonus barra libre (`PERFECTO`):** al ganar con todos los slots de la barra vacíos, se suma `round(10% del puntaje actual)` y se muestra `PERFECTO\n+10%` desde el centro superior de la barra con `EfectosPartida.mostrar_perfecto_en_barra()` (antes de abrir resultados, para que el total lo incluya).
@@ -205,6 +210,7 @@ donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` para los patrones hexagon
 |--------|------------|-----|
 | `controlador_resultados.gd` | `ControladorResultados` | Orquesta `PanelResultados`: reset/mostrar, ocultar-restaurar HUD, conexión de reinicio, actualización de nivel. |
 | `combo_puntos.gd` | `ComboPuntos` | Configuración y cálculo puro de combos: tabla +2..+10, base 100, ventana 2.0s, etiquetas y verificación de reglas. |
+| `tutorial_demo_controller.gd` | `TutorialDemoController` | Attract Mode / Tutorial: graba o reproduce secuencias de toques (`tutorial_demo.json`) con cursor, carteles y botón de salto. |
 | `panel_resultados.gd` | `PanelResultados` | UI de fin de nivel, señal `reiniciar_solicitado`, navegación OK, cálculo de monedas y título localizado del nivel. |
 | `panel_pausa.gd` | `PanelPausa` | Lógica de pausa. |
 | `ui_level_number.gd` | `UILevelNumber` | Muestra número de nivel. |
@@ -256,6 +262,7 @@ donde `_axial_a_plano(q,r) = (q + r*0.5, r*sqrt(3)/2)` para los patrones hexagon
 │   ├── efectos_partida.gd         # humo y puntos flotantes
 │   ├── titulo_partida.gd          # título localizado y mensajes breves
 │   ├── combo_puntos.gd            # tabla de multiplicadores y cálculo de puntaje de combo
+│   ├── tutorial_demo_controller.gd # grabación/reproducción de secuencia (Attract/Tutorial)
 │   ├── main_audio.gd
 │   ├── controlador_resultados.gd
 │   ├── panel_resultados.gd / panel_pausa.gd

@@ -108,5 +108,50 @@
 		"es": "COLOSAL",
 		"en": "COLOSSAL",
 		"pt": "COLOSSAL"
+	},
+	"tutorial_como_jugar": {
+		"es": "CÓMO JUGAR ASTRALIS",
+		"en": "HOW TO PLAY ASTRALIS",
+		"pt": "COMO JOGAR ASTRALIS"
+	},
+	"tutorial_encadena": {
+		"es": "¡Encadena fichas iguales antes de que pasen 2 s!",
+		"en": "Chain matching tiles before 2 seconds pass!",
+		"pt": "Encadeie peças iguais antes que passem 2 s!"
+	},
+	"tutorial_nuevo_combo": {
+		"es": "Otra ficha distinta: empieza un nuevo combo",
+		"en": "A different tile: a new combo starts",
+		"pt": "Outra peça diferente: começa um novo combo"
+	},
+	"tutorial_slots_llenos": {
+		"es": "¡Cuidado! La barra inferior se está llenando",
+		"en": "Watch out! The bottom bar is filling up",
+		"pt": "Cuidado! A barra inferior está enchendo"
+	},
+	"tutorial_listo": {
+		"es": "¡Listo para jugar!",
+		"en": "Ready to play!",
+		"pt": "Pronto para jogar!"
+	},
+	"tutorial_saltar": {
+		"es": "Saltar demo",
+		"en": "Skip demo",
+		"pt": "Pular demo"
+	},
+	"tutorial_entendido": {
+		"es": "ENTENDIDO",
+		"en": "GOT IT",
+		"pt": "ENTENDI"
+	},
+	"tutorial_sin_ranuras": {
+		"es": "¡Cuidado no te quedes sin ranuras o perderás!",
+		"en": "Watch out! Don't run out of slots or you'll lose!",
+		"pt": "Cuidado! Não fique sem espaços ou você vai perder!"
+	},
+	"tutorial_combos_largos": {
+		"es": "Trata de lograr combos largos",
+		"en": "Try to make long combos",
+		"pt": "Tente fazer combos longos"
 	}
 }
