@@ -412,9 +412,8 @@ func _on_nivel_seleccionado(numero_nivel: int) -> void:
 func _on_boton_ayuda_pressed() -> void:
 	if _tap_bloqueado:
 		return
-	save_manager.modo_tutorial = true
 	audio_manager.play_ok()
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/tutorial.tscn")
 
 
 func _on_boton_home_pressed() -> void:
